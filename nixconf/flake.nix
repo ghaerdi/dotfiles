@@ -17,6 +17,7 @@
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
 
+    fastpotify.url = "github:crmne/fastpotify";
     herdr.url = "github:ogulcancelik/herdr";
   };
 
@@ -28,6 +29,7 @@
     stylix,
     quickshell,
     herdr,
+    fastpotify,
     ...
   } @ inputs: let
     system = "x86_64-linux";
