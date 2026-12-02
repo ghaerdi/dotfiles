@@ -36,4 +36,10 @@
       ".config/niri".source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/niri/.config/niri";
     };
   };
+
+  # stylix defines hyprland settings, so this stateVersion-dependent default
+  # gets forced while home-manager evaluates its news entries, even though
+  # hyprland is not managed here. The real config lives in dotfiles/hypr
+  # as hyprlang, so pinning the legacy value keeps both sides consistent.
+  wayland.windowManager.hyprland.configType = "hyprlang";
 }

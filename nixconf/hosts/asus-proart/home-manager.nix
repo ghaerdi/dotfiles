@@ -31,5 +31,7 @@
       "slack"
       "spotify"
       "postman"
+      "discord"
+      "discord-unwrapped"
     ];
 }

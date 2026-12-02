@@ -17,8 +17,19 @@
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
 
-    fastpotify.url = "github:crmne/fastpotify";
-    herdr.url = "github:ogulcancelik/herdr";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    herdr = {
+      url = "github:ogulcancelik/herdr";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+
+    delta = {
+      url = "github:zed-industries/delta-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -29,7 +40,7 @@
     stylix,
     quickshell,
     herdr,
-    fastpotify,
+    delta,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -82,6 +93,7 @@
           zen-browser = zen-browser.packages.${system}.twilight;
           quickshell = quickshell.packages.${system}.default;
           spicePkgs = spicetify-nix.legacyPackages.${system};
+          delta = delta.packages.${system};
         };
         pkgs = pkgs;
         modules = [

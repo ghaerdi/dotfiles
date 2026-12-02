@@ -34,9 +34,10 @@
     zen-browser
     obs-studio
     obsidian
-    vesktop
+    discord
     ghostty
     zed-editor
+    delta
     postman
     vlc
 

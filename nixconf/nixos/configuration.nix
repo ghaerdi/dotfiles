@@ -88,10 +88,6 @@
 
   environment.systemPackages = with pkgs; [
     inputs.swww.packages.${stdenv.hostPlatform.system}.swww
-    inputs.fastpotify.packages.${stdenv.hostPlatform.system}.default
-    # home-manager
     ntfs3g
-    # neovim
-    # git
   ];
 }
