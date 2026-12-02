@@ -93,7 +93,7 @@
           zen-browser = zen-browser.packages.${system}.twilight;
           quickshell = quickshell.packages.${system}.default;
           spicePkgs = spicetify-nix.legacyPackages.${system};
-          delta = delta.packages.${system};
+          delta = delta.packages.${system}.delta;
         };
         pkgs = pkgs;
         modules = [
