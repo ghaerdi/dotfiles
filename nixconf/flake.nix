@@ -21,6 +21,7 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     herdr = {
       url = "github:ogulcancelik/herdr";
       inputs.rust-overlay.follows = "rust-overlay";
