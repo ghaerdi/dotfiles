@@ -74,8 +74,6 @@
     enable = true;
   };
 
-  nixpkgs.config.pulseaudio = true;
-
   home.sessionVariables = {
     EDITOR = "neovim";
   };
