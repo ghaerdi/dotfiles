@@ -44,6 +44,8 @@
     gcc
     gopls
     go
+    nixd
+    nil
   ];
   programs.nix-search-tv = {
     enable = true;
