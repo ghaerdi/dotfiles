@@ -22,7 +22,7 @@ binds {
     Mod+Space { spawn-sh "rofi -show combi"; }
     Mod+Comma { spawn "bemoji"; }
     Mod+Period { spawn-sh "nixconf-clipboard"; }
-    Mod+Shift+C { spawn-sh "hyprpicker -a -n"; }
+    Mod+Shift+C { spawn-sh "nixconf-pick-color"; }
     Mod+B { spawn-sh "nixconf-select-wallpaper select"; }
     Mod+Tab { switch-preset-column-width; }
     XF86AudioMicMute      allow-when-locked=true { spawn-sh "nixconf-volume mic-mute --notify"; }
@@ -184,4 +184,3 @@ binds {
     // which ensures niri always processes them, even when an inhibitor is active.
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 }
-
