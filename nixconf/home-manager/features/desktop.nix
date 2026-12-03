@@ -3,6 +3,7 @@
   zen-browser,
   quickshell,
   spicePkgs,
+  delta,
   ...
 }: {
   programs.home-manager.enable = true;
