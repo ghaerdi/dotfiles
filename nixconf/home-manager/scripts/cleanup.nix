@@ -14,15 +14,16 @@
 
        # Helper function to cleanup a directory
        cleanup_dir() {
-         name=$1
-         path=$2
+         local name=$1
+         local path=$2
+         local size
 
          if [ -d "$path" ]; then
            # Get size - handled safely if directory is empty or permission denied
            size=$(du -sh "$path" 2>/dev/null | cut -f1)
            if [ -z "$size" ]; then size="0B"; fi
 
-           echo -ne "Cleaning $name cache... found ''${RED}$size''${NC}"
+           echo -ne "Cleaning $name... found ''${RED}$size''${NC}"
 
            # Remove contents but keep directory
            find "$path" -mindepth 1 -delete 2>/dev/null
@@ -31,21 +32,40 @@
          fi
        }
 
+       # Helper function to cleanup the standard cache dirs of an Electron/Chromium app
+       cleanup_electron() {
+         local name=$1
+         local base=$2
+         local sub
+
+         for sub in Cache "Code Cache" GPUCache DawnGraphiteCache DawnWebGPUCache ShaderCache; do
+           if [ -d "$base/$sub" ]; then
+             cleanup_dir "$name $sub" "$base/$sub"
+           fi
+         done
+       }
+
        # Browsers
        cleanup_dir "Brave Browser" "$HOME/.cache/BraveSoftware/Brave-Browser/Default/Cache"
        cleanup_dir "Brave Code" "$HOME/.cache/BraveSoftware/Brave-Browser/Default/Code Cache"
        cleanup_dir "Brave Service Worker" "$HOME/.cache/BraveSoftware/Brave-Browser/Default/Service Worker/CacheStorage"
+       cleanup_dir "Zen Browser" "$HOME/.cache/zen"
 
        # Communication
-       cleanup_dir "Slack" "$HOME/.config/Slack/Cache"
+       cleanup_electron "Slack" "$HOME/.config/Slack"
        cleanup_dir "Slack Service Worker" "$HOME/.config/Slack/Service Worker/CacheStorage"
        cleanup_dir "Telegram" "$HOME/.local/share/TelegramDesktop/tdata/user_data/cache"
        cleanup_dir "Telegram Media" "$HOME/.local/share/TelegramDesktop/tdata/user_data/media_cache"
 
        # Vesktop (Discord)
-       cleanup_dir "Vesktop" "$HOME/.config/vesktop/sessionData/Cache"
-       cleanup_dir "Vesktop Code" "$HOME/.config/vesktop/sessionData/Code Cache"
-       cleanup_dir "Vesktop GPU" "$HOME/.config/vesktop/sessionData/GPUCache"
+       cleanup_electron "Vesktop" "$HOME/.config/vesktop/sessionData"
+
+       # Other Electron apps
+       cleanup_electron "Discord" "$HOME/.config/discord"
+       cleanup_electron "Obsidian" "$HOME/.config/obsidian"
+       cleanup_electron "MongoDB Compass" "$HOME/.config/MongoDB Compass"
+       cleanup_electron "Postman" "$HOME/.config/Postman"
+       cleanup_electron "WhatsApp" "$HOME/.config/whatsapp-electron"
 
        # Development
        echo -e "\n''${YELLOW}Cleaning Development Tools...''${NC}"
@@ -78,13 +98,44 @@
          echo -e " ''${GREEN}✓''${NC}"
        fi
 
+       if command -v uv &> /dev/null; then
+         echo -ne "Running uv cache clean..."
+         uv cache clean &> /dev/null
+         echo -e " ''${GREEN}✓''${NC}"
+       fi
+
+       if command -v pnpm &> /dev/null; then
+         echo -ne "Running pnpm store prune..."
+         pnpm store prune &> /dev/null
+         echo -e " ''${GREEN}✓''${NC}"
+       fi
+
+       if command -v deno &> /dev/null; then
+         echo -ne "Running deno clean..."
+         deno clean &> /dev/null
+         echo -e " ''${GREEN}✓''${NC}"
+       fi
+
        # System
        cleanup_dir "Thumbnails" "$HOME/.cache/thumbnails"
        cleanup_dir "Trash" "$HOME/.local/share/Trash"
 
+       # Safe tooling / SDK caches (regenerated on demand)
+       cleanup_dir "AWS CLI" "$HOME/.cache/aws"
+       cleanup_dir "Node GYP" "$HOME/.cache/node-gyp"
+       cleanup_dir "TypeScript" "$HOME/.cache/typescript"
+       cleanup_dir "NVIDIA Shader" "$HOME/.cache/nvidia"
+       cleanup_dir "Mesa Shader" "$HOME/.cache/mesa_shader_cache"
+       cleanup_dir "Fontconfig" "$HOME/.cache/fontconfig"
+
        # Media
-       cleanup_dir "YouTube Music" "$HOME/.config/YouTube Music/Cache"
-       cleanup_dir "YouTube Music Code" "$HOME/.config/YouTube Music/Code Cache"
+       cleanup_dir "Spotify" "$HOME/.cache/spotify"
+       cleanup_electron "YouTube Music" "$HOME/.config/YouTube Music"
+
+       # Logs
+       cleanup_dir "OBS Logs" "$HOME/.config/obs-studio/logs"
+       cleanup_dir "Zed Cache" "$HOME/.cache/zed"
+       cleanup_dir "Zed Logs" "$HOME/.local/share/zed/logs"
 
        # Docker Cleanup
        if command -v docker &> /dev/null; then
