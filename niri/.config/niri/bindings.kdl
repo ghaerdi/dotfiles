@@ -43,6 +43,7 @@ binds {
     Print { spawn-sh "nixconf-screenshot"; }
     Shift+Print { spawn-sh "niri msg action screenshot-window"; }
     Ctrl+Print { spawn-sh "nixconf-screenshot output"; }
+    Mod+Shift+S hotkey-overlay-title="Extract text from screen region" { spawn-sh "nixconf-screenshot-ocr"; }
 
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
