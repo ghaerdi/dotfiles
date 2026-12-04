@@ -5,12 +5,13 @@
   spicePkgs,
   delta,
   ...
-}: {
+}:
+{
   programs.home-manager.enable = true;
   programs.brave = {
     enable = true;
     extensions = [
-      {id = "hdokiejnpimakedhajhdlcegeplioahd";}
+      { id = "hdokiejnpimakedhajhdlcegeplioahd"; }
     ];
 
     commandLineArgs = [
@@ -35,7 +36,23 @@
     zen-browser
     obs-studio
     obsidian
-    discord
+    # Discord 1.0.171 moved native-module loading to a path declared in
+    # resources/build_info.json. The pinned nixpkgs rev predates the upstream
+    # fix, so the fields it needs are missing and the client dies with
+    # "Cannot find module 'discord_desktop_core'". Upstream fix:
+    # https://github.com/NixOS/nixpkgs/pull/580512
+    (discord.override {
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+        postInstall = (old.postInstall or "") + ''
+          for app in $out/opt/*/; do
+            jq --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+              "$app/resources/build_info.json" > build_info.json
+            install -m444 build_info.json "$app/resources/build_info.json"
+          done
+        '';
+      });
+    })
     ghostty
     zed-editor
     delta
