@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-  home.packages = with pkgs; [
+  home.packages = [
     (pkgs.writeShellScriptBin "nixconf-cleanup" ''
        #!/bin/bash
 
