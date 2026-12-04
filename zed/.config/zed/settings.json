@@ -1,0 +1,209 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "cursor_blink": false,
+  "edit_predictions": {
+    "provider": "zed"
+  },
+  "file_finder": {
+    "modal_max_width": "xlarge",
+  },
+  "format_on_save": "modifications",
+  "autosave": "on_focus_change",
+  "diff_view_style": "unified",
+  "cli_default_open_behavior": "existing_window",
+  "language_models": {
+    "opencode": {
+      "show_zen_models": false
+    }
+  },
+  "outline_panel": {
+    "default_width": 300,
+    "indent_guides": {
+      "show": "never"
+    },
+    "dock": "right"
+  },
+  "collaboration_panel": {
+    "dock": "right"
+  },
+  "agent": {
+    "sandbox_permissions": {
+      "network_hosts": [
+        "zed.dev",
+        "raw.githubusercontent.com"
+      ]
+    },
+    "default_profile": "write",
+    "profiles": {
+      "plan": {
+        "name": "Plan",
+        "tools": {
+          "copy_path": true,
+          "ask_user": true,
+          "create_thread": true,
+          "diagnostics": true,
+          "fetch": true,
+          "find_path": true,
+          "find_references": true,
+          "get_code_actions": true,
+          "go_to_definition": true,
+          "grep": true,
+          "list_agents_and_models": true,
+          "list_directory": true,
+          "read_file": true,
+          "search_web": true,
+          "skill": true,
+          "spawn_agent": true
+        },
+        "enable_all_context_servers": false,
+        "context_servers": {}
+      }
+    },
+    "single_file_review": true,
+    "thinking_display": "always_collapsed",
+    "tool_permissions": {
+      "tools": {
+        "fetch": {
+          "always_allow": [
+            {
+              "pattern": "^https?://raw\\.githubusercontent\\.com"
+            }
+          ]
+        },
+        "terminal": {
+          "default": "allow",
+          "always_allow": [
+            {
+              "pattern": "^du\\b"
+            }
+          ]
+        }
+      }
+    },
+    "default_model": {
+      "provider": "opencode",
+      "model": "go/deepseek-v4.1-flash",
+      "enable_thinking": true,
+      "effort": "low"
+    },
+    "dock": "right",
+    "favorite_models": [
+      {
+        "provider": "opencode",
+        "model": "go/deepseek-v4.1-flash",
+        "enable_thinking": true,
+        "effort": "low"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/deepseek-v4-pro",
+        "enable_thinking": true,
+        "effort": "high"
+      }
+    ],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "right"
+  },
+  "project_panel": {
+    "default_width": 400,
+    "dock": "right",
+    "hide_root": true,
+    "indent_guides": {
+      "show": "never"
+    },
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "colorize_brackets": true,
+  "inlay_hints": {
+    "enabled": true
+  },
+  "indent_guides": {
+    "enabled": false
+  },
+  "show_whitespaces": "none",
+  "always_treat_brackets_as_autoclosed": true,
+  "toolbar": {
+    "code_actions": true
+  },
+  "minimap": {
+    "show": "auto",
+    "thumb_border": "full",
+    "thumb": "hover"
+  },
+  "scrollbar": {
+    "show": "never"
+  },
+  "gutter": {
+    "min_line_number_digits": 0,
+  },
+  "relative_line_numbers": "enabled",
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 500
+  },
+  "ui_font_family": "JetBrains Mono",
+  "buffer_line_height": "comfortable",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "when_closing_with_no_tabs": "keep_window_open",
+  "session": {
+    "trust_all_worktrees": true,
+    "restore_unsaved_buffers": false
+  },
+  "vim_mode": true,
+  "base_keymap": "Zed",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Zed (Default)",
+    "dark": "Soft Charmed Icons"
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "dark",
+    "light": "Gruvbox Light Soft",
+    "dark": "Rosé Pine Moon",
+  },
+  "theme_overrides": {
+    "Rosé Pine Moon": {
+      "border.variant": "#232136",
+    },
+    "Gruvbox Light Soft": {
+      "border.variant": "#f2e5bc",
+    }
+  },
+  "title_bar": {
+    "show": "hide_in_full_screen",
+    "show_onboarding_banner": false,
+    "show_user_picture": false,
+  },
+  "tab_bar": {
+    "show": false
+  },
+  "status_bar": {
+    "cursor_position_button": false,
+  },
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": {
+          "allFeatures": true
+        }
+      }
+    }
+  },
+  "extend_comment_on_newline": false,
+  "close_on_file_delete": true,
+}
