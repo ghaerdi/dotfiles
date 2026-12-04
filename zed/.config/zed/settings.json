@@ -70,6 +70,9 @@
     "thinking_display": "always_collapsed",
     "tool_permissions": {
       "tools": {
+        "skill": {
+          "default": "allow"
+        },
         "fetch": {
           "always_allow": [
             {
