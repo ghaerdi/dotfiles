@@ -33,11 +33,7 @@
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/rofi/.config/rofi";
       ".config/quickshell".source =
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/quickshell/.config/quickshell";
-      ".config/opencode".source =
-        config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/opencode/.config/opencode";
       ".agents".source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/opencode/.agents";
-      "dotfiles/opencode/.config/opencode/themes/pywal.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/.cache/wal/opencode.json";
       ".config/television".source =
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/television/.config/television";
       ".config/worktrunk".source =
