@@ -11,7 +11,7 @@ Text {
 
 	Process {
 		id: loveProc
-		command: ["bun", Quickshell.env("HOME") + "/dotfiles/polybar/.config/polybar/scripts/love.ts"]
+		command: ["bun", Quickshell.env("HOME") + "/dotfiles/quickshell/.config/quickshell/scripts/love.ts"]
 		running: true
 		stdout: SplitParser {
 			onRead: data => {

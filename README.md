@@ -17,9 +17,12 @@ NixOS + Home Manager configuration for [ASUS ProArt](nixconf/hosts/asus-proart/)
 - **Ghostty** - Terminal emulator
 - **Zellij** - Terminal multiplexer
 - **Starship** - Prompt
+- **Television** - Fuzzy finder
+- **Worktrunk** - Git worktree manager
 
 ### Applications
 - **Neovim** - Editor
+- **Zed** - Editor
 - **Rofi** - App launcher
 - **Quickshell** - Desktop widgets
 - **Espanso** - Text expansion
@@ -42,7 +45,7 @@ sudo nixos-rebuild switch --flake .#asus-proart
 home-manager switch --flake .#asus-proart
 ```
 
-After rebuilding, your dotfiles will be symlinked to `$HOME/dotfiles/` and configs linked to their expected locations.
+After rebuilding, Home Manager symlinks the tracked configs into their expected locations (for example `~/.config/niri`), while the editable files stay in `~/dotfiles/`.
 
 ## Structure
 

@@ -1,15 +1,3 @@
-[submodule "espanso"]
-	path = espanso/.config/espanso/match
-	url = https://gist.github.com/34d57244d9620281584a7436e8afdb34.git
 [submodule "nvim"]
 	path = nvim/.config/nvim
 	url = https://github.com/ghaerdi/neovim-config.git
-[submodule "Wallpapers"]
-	path = Wallpapers
-	url = https://github.com/ghaerdi/Wallpapers
-[submodule "tmux/.config/tmux/plugins/tpm"]
-	path = tmux/.config/tmux/plugins/tpm
-	url = https://github.com/tmux-plugins/tpm
-[submodule "spicetify/.config/spicetify/Themes"]
-	path = spicetify/.config/spicetify/Themes
-	url = https://github.com/spicetify/spicetify-themes.git

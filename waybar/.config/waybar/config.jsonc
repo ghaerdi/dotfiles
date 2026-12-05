@@ -45,7 +45,7 @@
 	},
 	"custom/love": {
 		"format": "{} 󰩗 ",
-		"exec": "bun ~/dotfiles/polybar/.config/polybar/scripts/love.ts",
+		"exec": "bun ~/dotfiles/quickshell/.config/quickshell/scripts/love.ts",
 		"interval": 60
 	},
 	"clock": {
