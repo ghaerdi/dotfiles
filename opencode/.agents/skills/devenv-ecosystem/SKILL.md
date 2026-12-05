@@ -14,19 +14,19 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
     Nix language syntax and semantics, flake structure and inputs, general NixOS module patterns, lib.* functions
   </defer_to>
   <unique_coverage>
-    languages.* language modules, services.* service configuration, git-hooks.hooks pre-commit hooks, processes and native process manager (default in 2.0) or process-compose, scripts and tasks, outputs and profiles, devenv.shells multi-shell configurations (2.0+), devenv.outputs custom flake outputs (2.0+), devenv 2.0 features (interactive TUI, native shell, C FFI backend, incremental eval cache, cross-repo references)
+    languages.* language modules, services.* service configuration, git-hooks.hooks pre-commit hooks (the git-hooks input must be added to devenv.yaml since 2.0), processes and native process manager (default in 2.0) or process-compose, scripts and tasks, outputs custom build outputs, profiles for multi-context shells (devenv shell --profile), devenv 2.0 features (interactive TUI, native shell, C FFI backend, incremental eval cache, cross-repo references)
   </unique_coverage>
 </scope>
 
 <tools>
-  <tool name="devenv init">Initialize new devenv project with devenv.nix and .envrc</tool>
+  <tool name="devenv init">Scaffold devenv.yaml, devenv.nix, and .gitignore</tool>
   <tool name="devenv shell">Enter development shell with all configured tools</tool>
   <tool name="devenv up">Start all configured processes (native process manager by default in 2.0; use process-compose via process.manager.implementation)</tool>
   <tool name="devenv build">Build configured outputs</tool>
   <tool name="devenv test">Run configured tests</tool>
   <tool name="devenv tasks run">Execute configured tasks</tool>
   <tool name="devenv update">Update devenv inputs</tool>
-  <tool name="devenv gc">Garbage collect unused derivations</tool>
+  <tool name="devenv gc">Delete previous shell generations</tool>
   <tool name="devenv info">Show environment information</tool>
   <tool name="devenv container">Build OCI container images</tool>
 </tools>
@@ -74,7 +74,7 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
     <description>Every devenv command now shows a live terminal interface with structured progress: evaluation status, derivation build/download counts, task execution hierarchy, and auto-expanding error details.</description>
   </feature>
   <feature name="native_shell">
-    <description>Background rebuilds while shell stays interactive. Save a file, devenv rebuilds in background, status line shows progress, Ctrl+Alt+R applies new environment. Errors appear in status line without disruption.</description>
+    <description>Background rebuilds while shell stays interactive. Save a file, devenv rebuilds in background, status line shows progress, Ctrl+Alt+R applies new environment. Errors appear in status line without disruption. Shell reloading is bash-only in 2.0 (zsh and fish followed in 2.1).</description>
   </feature>
   <feature name="c_ffi_backend">
     <description>Replaced multiple nix CLI invocations with C FFI backend (nix-bindings-rust). Calls Nix evaluator and store directly through C API instead of spawning separate processes.</description>
@@ -86,6 +86,7 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
     <description>Reference outputs from another devenv project (third most upvoted feature request).</description>
   </feature>
   <breaking_changes>
+    <change>The git-hooks input is no longer included by default. Add it to devenv.yaml if you use git-hooks.hooks.</change>
     <change>Native process manager is now the default. Set process.manager.implementation = "process-compose" for old behavior.</change>
     <change>devenv 0.x is deprecated. Support will be dropped in devenv 3.</change>
   </breaking_changes>
@@ -118,22 +119,19 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
     </pattern>
 
     <pattern name="version_file">
-      <description>Read version from file (Ruby, Python)</description>
+      <description>Read version from a file (Ruby; use toolchainFile for Rust)</description>
       <example>
-        languages.ruby.versionFile = "./.ruby-version";
-        languages.python.versionFile = "./.python-version";
+        languages.ruby.versionFile = ./.ruby-version;
+        languages.rust.toolchainFile = ./rust-toolchain.toml;
       </example>
     </pattern>
 
-    <pattern name="dev_tooling">
-      <description>Configure LSP, debugger, linter, formatter (devenv 1.8+, enhanced in 2.0)</description>
+    <pattern name="lsp_tooling">
+      <description>Enable a language server per language module (2.0+)</description>
       <example>
-        languages.rust.dev = {
-          lsp.enable = true;
-          debugger.enable = true;
-          linter.enable = true;
-          formatter.enable = true;
-        };
+        languages.rust.lsp.enable = true;
+        languages.rust.lsp.package = pkgs.rust-analyzer;
+        languages.nix.lsp.package = pkgs.nixd;
       </example>
     </pattern>
   </common_patterns>
@@ -145,8 +143,8 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
       <example>
         languages.rust = {
           enable = true;
-          channel = "stable"; # or "nightly", "beta"
-          edition = "2024"; # Rust edition (2015, 2018, 2021, 2024)
+          channel = "stable"; # or "nightly", "beta" ("nixpkgs" is the default)
+          # Rust edition is set in Cargo.toml, not in devenv.nix
           components = [ "rustc" "cargo" "clippy" "rustfmt" "rust-analyzer" ];
           targets = [ "wasm32-unknown-unknown" ];
         };
@@ -163,9 +161,6 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
           package = pkgs.go_1_26;
         };
       </example>
-      <output_pattern>
-        outputs.go-app = config.languages.go.import ./go-app {};
-      </output_pattern>
     </language>
 
     <language name="c_cpp">
@@ -180,7 +175,7 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
         languages.zig = {
           enable = true;
           package = pkgs.zig;
-          zls.package = pkgs.zls;
+          lsp.package = pkgs.zls;
         };
       </example>
     </language>
@@ -317,7 +312,7 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
       <example>
         languages.haskell = {
           enable = true;
-          languageServer = pkgs.haskell-language-server;
+          lsp.package = pkgs.haskell-language-server;
           stack = {
             enable = true;
             args = [ "--no-nix" "--system-ghc" "--no-install-ghc" ];
@@ -556,7 +551,7 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
       <example>
         languages.helm = {
           enable = true;
-          languageServer.enable = true;
+          lsp.enable = true;
         };
       </example>
     </language>
@@ -822,6 +817,12 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
 <tooling>
   <category name="git_hooks">
     <description>Pre-commit hooks via git-hooks.hooks</description>
+    <requirement>
+      Since devenv 2.0 the git-hooks input is no longer included by default. Add it to devenv.yaml before using git-hooks.hooks:
+        inputs:
+          git-hooks:
+            url: github:cachix/git-hooks.nix
+    </requirement>
     <example>
       git-hooks.hooks = {
         # Formatters
@@ -1014,56 +1015,51 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
       {
         languages.rust.enable = true;
         languages.python.enable = true;
-        languages.go.enable = true;
 
         outputs = {
           rust-app = config.languages.rust.import ./rust-app {};
           python-app = config.languages.python.import ./python-app {};
-          go-app = config.languages.go.import ./go-app {};
         };
       }
     </example>
   </pattern>
 
   <pattern name="multi_shell">
-    <description>Multiple shell configurations via devenv.shells (devenv 2.0+)</description>
+    <description>Multiple shell variants via profiles and --profile (devenv 1.9+)</description>
     <example>
       # devenv.nix
       { pkgs, ... }:
       {
-        devenv.shells.default = {
-          languages.python.enable = true;
-          packages = [ pkgs.git ];
-        };
-
-        devenv.shells.ci = {
+        profiles.ci.module = {
           languages.python.enable = true;
           packages = [ pkgs.git pkgs.buildkit ];
           env.CI = "true";
         };
 
-        devenv.shells.docs = {
+        profiles.docs.module = {
           packages = [ pkgs.mdbook ];
           scripts.build-docs.exec = "mdbook build";
         };
       }
     </example>
+    <usage>devenv shell --profile ci</usage>
   </pattern>
 
-  <pattern name="custom_flake_outputs">
-    <description>Custom flake outputs via devenv.outputs (devenv 2.0+)</description>
+  <pattern name="custom_outputs">
+    <description>Custom build outputs via the top-level outputs attribute</description>
     <example>
       { pkgs, config, ... }:
       {
-        devenv.outputs = {
-          packages.my-app = config.languages.rust.import ./. {};
-          checks.lint = pkgs.runCommand "lint" {} ''
+        outputs = {
+          my-app = config.languages.rust.import ./. {};
+          lint = pkgs.runCommand "lint" {} ''
             ${pkgs.clippy}/bin/cargo-clippy
             touch $out
           '';
         };
       }
     </example>
+    <usage>devenv build my-app</usage>
   </pattern>
 
   <pattern name="custom_derivation">
@@ -1095,10 +1091,10 @@ Provide comprehensive patterns for devenv configuration, focusing on language se
         languages.python.version = "3.13";
 
         profiles = {
-          "python-3.12".config = {
+          "python-3.12".module = {
             languages.python.version = "3.12";
           };
-          "python-3.11".config = {
+          "python-3.11".module = {
             languages.python.version = "3.11";
           };
         };
