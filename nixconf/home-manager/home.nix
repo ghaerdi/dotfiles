@@ -33,7 +33,7 @@
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/rofi/.config/rofi";
       ".config/quickshell".source =
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/quickshell/.config/quickshell";
-      ".agents".source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/opencode/.agents";
+      ".agents".source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/agents/.agents";
       ".config/television".source =
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/television/.config/television";
       ".config/worktrunk".source =
