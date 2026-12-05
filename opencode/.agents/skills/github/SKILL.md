@@ -20,7 +20,7 @@ Use `gh` CLI for all GitHub operations. Prefer CLI over GitHub MCP servers for l
 gh pr create --title "feat: add feature" --body "Description"
 
 # Squash-merge a PR
-gh pr merge <PR_NUMBER> --squash --title "feat: add feature (#<PR_NUMBER>)"
+gh pr merge <PR_NUMBER> --squash --subject "feat: add feature (#<PR_NUMBER>)"
 
 # View PR status and checks
 gh pr status
@@ -40,7 +40,7 @@ When merging a chain of stacked PRs (each targeting the previous branch):
 git rebase --onto origin/main <old-base-branch> <next-branch>
 git push --force-with-lease origin <next-branch>
 gh pr edit <N> --base main
-gh pr merge <N> --squash --title "<PR title> (#N)"
+gh pr merge <N> --squash --subject "<PR title> (#N)"
 ```
 
 See [stacked-pr-workflow.md][stacked-pr-workflow] for full step-by-step details.

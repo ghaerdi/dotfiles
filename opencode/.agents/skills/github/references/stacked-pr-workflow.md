@@ -24,7 +24,7 @@ main
 **First PR** (targets main):
 ```bash
 # Squash merge via GitHub CLI
-gh pr merge <N> --squash --title "<PR title> (#N)"
+gh pr merge <N> --squash --subject "<PR title> (#N)"
 git pull origin main
 ```
 
@@ -44,7 +44,7 @@ git push --force-with-lease origin <next-branch>
 gh pr edit <N> --base main
 
 # 5. Squash merge the PR
-gh pr merge <N> --squash --title "<PR title> (#N)"
+gh pr merge <N> --squash --subject "<PR title> (#N)"
 
 # 6. Update local main
 git fetch origin main
@@ -56,7 +56,7 @@ Repeat step 2 for each subsequent PR in the chain.
 
 ## Key details
 
-- **Always use PR title as commit title** — GitHub may default to branch name or first commit otherwise. Pass `--title` explicitly.
+- **Always use PR title as commit title** — GitHub may default to branch name or first commit otherwise. Pass `--subject` explicitly.
 - **Use `--force-with-lease`** — Safer than `--force`, fails if remote has unexpected changes.
 - **Update PR base before merging** — After rebasing, change the PR's base branch to `main` so it merges correctly and shows "merged into main" in GitHub UI.
 
