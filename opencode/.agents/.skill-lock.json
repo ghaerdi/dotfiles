@@ -6,9 +6,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
       "installedAt": "2026-04-04T18:37:16.410Z",
-      "updatedAt": "2026-04-04T18:37:23.599Z"
+      "updatedAt": "2026-12-05T00:29:21.076Z"
     },
     "agent-memory-mcp": {
       "source": "sickn33/antigravity-awesome-skills",
@@ -183,27 +183,27 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/antfu/skills.git",
       "skillPath": "skills/vite/SKILL.md",
-      "skillFolderHash": "3c0dc60ce4ffc34fca02aaa7eb21130ae48c8dff",
+      "skillFolderHash": "f2d5f1becc102792babc2d4cc986ab2194c1d654",
       "installedAt": "2026-06-21T17:19:47.340Z",
-      "updatedAt": "2026-06-21T17:19:47.340Z"
+      "updatedAt": "2026-12-05T00:29:21.076Z"
     },
     "vitest": {
       "source": "antfu/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/antfu/skills.git",
       "skillPath": "skills/vitest/SKILL.md",
-      "skillFolderHash": "b9413e0a4a6880e09e63f13ce59ee7de4019a27d",
+      "skillFolderHash": "be4e34bc66369fd35b4de2ed50d9f3e8af5b133a",
       "installedAt": "2026-06-21T17:19:47.345Z",
-      "updatedAt": "2026-06-21T17:19:47.345Z"
+      "updatedAt": "2026-12-05T00:29:21.076Z"
     },
     "shadcn": {
       "source": "shadcn/ui",
       "sourceType": "github",
       "sourceUrl": "https://github.com/shadcn/ui.git",
       "skillPath": "skills/shadcn/SKILL.md",
-      "skillFolderHash": "53547268e4c90c0dd7981e098e1ea4a89393575a",
+      "skillFolderHash": "b46b6122225d82623f4f5d7865d955a07a6d514c",
       "installedAt": "2026-06-21T17:19:51.104Z",
-      "updatedAt": "2026-06-21T17:19:51.104Z"
+      "updatedAt": "2026-12-05T00:29:21.076Z"
     },
     "vercel-react-view-transitions": {
       "source": "vercel-labs/agent-skills",
