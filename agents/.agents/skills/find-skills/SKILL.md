@@ -64,11 +64,30 @@ For example:
 
 ### Step 4: Verify Quality Before Recommending
 
-**Do not recommend a skill based solely on search results.** Always verify:
+**Do not recommend a skill based solely on search results.** The listing shows a name, an install
+count and a one-line description — none of which says whether the skill can run here.
 
 1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
+   `npx skills find <query>` sorted by installs *is* the leaderboard; a short query (`design`, `ui`,
+   `testing`) beats guessing keywords, and `--owner <org>` lists one vendor's set.
 2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
 3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
+4. **Read the `SKILL.md` before recommending it.**
+   `curl -sL https://raw.githubusercontent.com/<owner>/<repo>/main/skills/<name>/SKILL.md | head -40`.
+   Two disqualifiers are invisible in the listing and both cost the user a dead install: a
+   `metadata.requires-env` key (a skill that needs `SLEEK_API_KEY` is a paid-service client, not a
+   procedure) and a dependency on an MCP server the user does not run. Say which one killed it.
+5. **Check what is already installed.** A skill ported earlier, or an existing skill covering the
+   same territory, makes the new one redundancy with a second trigger — `skills_list` and read the
+   descriptions first. Note the overlap instead of doubling it.
+6. **`npx skills add <repo> --list` before installing a whole repo** — it names every skill the repo
+   ships, so you can take the one you want (`--skill <name>`) instead of all twenty.
+
+The install itself may not be available through the CLI: `-g` writes to the global skills directory,
+which can be a read-only managed path, and agent auto-detection guesses wrong. The reliable fallback
+is a straight port — list the repo tree through the GitHub API, download `SKILL.md`, `references/`
+and `scripts/`, rewrite the frontmatter to Hermes shape, then verify discovery and execution. That
+procedure, with the checks that catch a silent half-install, is `upstream-skill-porting`.
 
 ### Step 5: Present Options to the User
 
