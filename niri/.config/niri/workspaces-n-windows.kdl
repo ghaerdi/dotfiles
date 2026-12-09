@@ -95,8 +95,8 @@ window-rule {
 }
 
 window-rule {
-	match app-id="vesktop"
-  default-column-width { proportion 0.775; }
+	match app-id="discord"
+    default-column-width { proportion 0.775; }
 	open-on-workspace "chat"
 }
 
