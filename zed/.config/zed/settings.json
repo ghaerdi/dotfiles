@@ -188,7 +188,6 @@
     }
   },
   "title_bar": {
-    "show": "hide_in_full_screen",
     "show_onboarding_banner": false,
     "show_user_picture": false,
   },
